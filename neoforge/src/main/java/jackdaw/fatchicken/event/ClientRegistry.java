@@ -6,31 +6,20 @@ import jackdaw.fatchicken.entity.render.chicken.FatChickenRenderer;
 import jackdaw.fatchicken.entity.render.cloth.TableClothRenderer;
 import jackdaw.fatchicken.entity.render.fish.FatFishRenderer;
 import jackdaw.fatchicken.entity.render.pig.FatPigRenderer;
-import jackdaw.fatchicken.registry.BlockRegistry;
 import jackdaw.fatchicken.registry.FatChickenEntities;
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
-import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 @EventBusSubscriber(modid = CommonMod.ID, value = Dist.CLIENT)
 public class ClientRegistry {
 
-    @SubscribeEvent
-    public static void setupClient(FMLClientSetupEvent event) {
-
-        EntityRenderers.register(FatChickenEntities.FAT_CHICKEN_ENTITY_TYPE, FatChickenRenderer::new);
-        EntityRenderers.register(FatChickenEntities.FAT_PIG_ENTITY_TYPE, FatPigRenderer::new);
-        EntityRenderers.register(FatChickenEntities.FAT_FISH_ENTITY_TYPE, FatFishRenderer::new);
-        EntityRenderers.register(FatChickenEntities.CLOTHTYPE, TableClothRenderer::new);
-
-        ItemBlockRenderTypes.setRenderLayer(BlockRegistry.CAKE.get(), ChunkSectionLayer.CUTOUT);
-        ItemBlockRenderTypes.setRenderLayer(BlockRegistry.FATFISH.get(), ChunkSectionLayer.CUTOUT);
-        ItemBlockRenderTypes.setRenderLayer(BlockRegistry.FATPIG.get(), ChunkSectionLayer.CUTOUT);
-        ItemBlockRenderTypes.setRenderLayer(BlockRegistry.FATCHICKEN.get(), ChunkSectionLayer.CUTOUT);
-
+    @SubscribeEvent // on the mod event bus only on the physical client
+    public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(FatChickenEntities.FAT_CHICKEN_ENTITY_TYPE, FatChickenRenderer::new);
+        event.registerEntityRenderer(FatChickenEntities.FAT_PIG_ENTITY_TYPE, FatPigRenderer::new);
+        event.registerEntityRenderer(FatChickenEntities.FAT_FISH_ENTITY_TYPE, FatFishRenderer::new);
+        event.registerEntityRenderer(FatChickenEntities.CLOTHTYPE, TableClothRenderer::new);
     }
 }
