@@ -30,7 +30,7 @@ public class FatChickenEntities {
             .sized(0.5f, 0.5f)
             .build(CommonMod.Keys.FISH_ENTITY)
     );
-    public static final EntityType<TableCloth> CLOTHTYPE = Registry.register(BuiltInRegistries.ENTITY_TYPE, CommonMod.ResLocs.cloth, EntityType.Builder.of(TableCloth::create, MobCategory.MISC)
+    public static final EntityType<TableCloth> CLOTHTYPE = Registry.register(BuiltInRegistries.ENTITY_TYPE, CommonMod.ResLocs.cloth_entity, EntityType.Builder.of(TableCloth::create, MobCategory.MISC)
             .sized(0.5f, 0.5f)
             .clientTrackingRange(256)
             .updateInterval(Integer.MAX_VALUE)
