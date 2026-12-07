@@ -20,16 +20,16 @@ public class TableClothItem extends Item {
 
     @Override
     public @NotNull InteractionResult useOn(UseOnContext context) {
-        BlockPos blockpos = context.getClickedPos();
-        Direction direction = context.getClickedFace();
-        BlockPos blockpos1 = blockpos.relative(direction);
+        BlockPos pos = context.getClickedPos();
+        Direction clickedFace = context.getClickedFace();
+        BlockPos relativePos = pos.relative(clickedFace);
         Player player = context.getPlayer();
         ItemStack itemstack = context.getItemInHand();
-        if (player != null && !this.canPlaceAt(player, direction, itemstack, blockpos1)) {
+        if (player != null && !this.canPlaceAt(player, clickedFace, itemstack, relativePos)) {
             return InteractionResult.FAIL;
         } else {
             Level level = context.getLevel();
-            TableCloth clothEntity = new TableCloth(level, blockpos1, direction);
+            TableCloth clothEntity = new TableCloth(level, relativePos, clickedFace);
             EntityType.createDefaultStackConfig(level, itemstack, player).accept(clothEntity);
             if (clothEntity.survives()) {
                 if (!level.isClientSide()) {

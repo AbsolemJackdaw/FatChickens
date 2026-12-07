@@ -20,9 +20,11 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.decoration.HangingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.variant.VariantUtils;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DiodeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -40,13 +42,13 @@ public class TableCloth extends HangingEntity {
         return new TableCloth(type, level);
     }
 
-    public TableCloth(Level level, BlockPos pos, Direction dir) {
-        this(FatChickenEntities.CLOTHTYPE, level, pos, dir);
+    public TableCloth(Level level, BlockPos pos, Direction direction) {
+        this(FatChickenEntities.CLOTHTYPE, level, pos, direction);
     }
 
-    public TableCloth(EntityType<TableCloth> type, Level level, BlockPos pos, Direction dir) {
+    public TableCloth(EntityType<TableCloth> type, Level level, BlockPos pos, Direction direction) {
         super(type, level, pos);
-        this.setDirection(dir);
+        this.setDirection(direction);
     }
 
     @Override
@@ -91,16 +93,25 @@ public class TableCloth extends HangingEntity {
     @Override
     public boolean survives() {
 
-        if (this.hasLevelCollision(this.getPopBox())) {
-            return false;
-        } else {
-            boolean flag = BlockPos.betweenClosedStream(this.calculateSupportBox()).allMatch((pos) -> {
-                BlockState blockstate = this.level().getBlockState(pos);
-                var canPlace = this.getDirection().getAxis().isHorizontal() && DiodeBlock.isDiode(blockstate) && this.level().getEntities(this, this.getBoundingBox(), entity -> entity.getType().equals(FatChickenEntities.CLOTHTYPE)).isEmpty();
-                return blockstate.isSolid() || canPlace;
-            });
-            return flag && this.canCoexist(false);
-        }
+        boolean flag = BlockPos.betweenClosedStream(this.calculateSupportBox()).allMatch((pos) -> {
+            BlockState blockstate = this.level().getBlockState(pos);
+            //overwrite hasLevelCollision to exclude candles from the equation
+            if (this.hasCustomLevelCollision(this.getPopBox()))
+                return false;
+            var canPlace =
+                    this.getDirection().getAxis().isHorizontal() &&
+                            DiodeBlock.isDiode(blockstate) &&
+                            this.level().getEntities(this, this.getBoundingBox(), entity -> entity.getType().equals(FatChickenEntities.CLOTHTYPE)).isEmpty();
+            return blockstate.isSolid() || canPlace;
+        });
+        return flag && this.canCoexist(false);
+    }
+
+    private boolean hasCustomLevelCollision(AABB popBox) {
+        Level level = this.level();
+        var flagA = !level.noBorderCollision(this, popBox);
+        var flagB = level.collidesWithSuffocatingBlock(this, popBox);
+        return flagA || flagB;
     }
 
     @Override
@@ -120,6 +131,8 @@ public class TableCloth extends HangingEntity {
 
     @Override
     public void dropItem(ServerLevel serverLevel, @org.jspecify.annotations.Nullable Entity entity) {
+        if (entity instanceof Player player && player.preventsBlockDrops())
+            return;
         BlockPos pos = this.getPos();
         serverLevel.addFreshEntity(new ItemEntity(serverLevel, pos.getX(), pos.getY(), pos.getZ(), new ItemStack(CommonMod.Items.TABLE_CLOTH)));
         this.playSound(this.getBreakSound(), 1.0F, 1.0F);
@@ -139,8 +152,9 @@ public class TableCloth extends HangingEntity {
         super.defineSynchedData(builder);
     }
 
-    public void onSyncedDataUpdated(EntityDataAccessor<?> p_478654_) {
-        super.onSyncedDataUpdated(p_478654_);
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> accessor) {
+        super.onSyncedDataUpdated(accessor);
     }
 
     @Override

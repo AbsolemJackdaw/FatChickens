@@ -1,26 +1,47 @@
 package jackdaw.fatchicken.entity.render.chicken;
 
+import com.google.common.collect.Maps;
+import com.mojang.blaze3d.vertex.PoseStack;
 import jackdaw.fatchicken.CommonMod;
 import jackdaw.fatchicken.entity.FatChicken;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.state.ChickenRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.animal.chicken.ChickenVariant;
+
+import java.util.Map;
 
 public class FatChickenRenderer extends MobRenderer<FatChicken, FatChickenRenderer.FatChickenRenderState, FatChickenModel> {
-    private static final Identifier CHICKEN_LOCATION = Identifier.withDefaultNamespace("textures/entity/chicken.png");
+    private final Map<ChickenVariant.ModelType, FatChickenModel> models;
 
-    public FatChickenRenderer(EntityRendererProvider.Context p_173952_) {
-        super(p_173952_, new FatChickenModel(p_173952_.bakeLayer(CommonMod.Models.CHICKEN)), 0.3F);
+    public FatChickenRenderer(EntityRendererProvider.Context context) {
+        super(context, new FatChickenModel(context.bakeLayer(CommonMod.Models.CHICKEN)), 0.3F);
+        this.models = bakeModels(context);
+
+    }
+
+    private static Map<ChickenVariant.ModelType, FatChickenModel> bakeModels(EntityRendererProvider.Context context) {
+        return Maps.newEnumMap(Map.of(
+                ChickenVariant.ModelType.NORMAL, new FatChickenModel(context.bakeLayer(CommonMod.Models.CHICKEN)),
+                ChickenVariant.ModelType.COLD, new FatColdChickenModel(context.bakeLayer(CommonMod.Models.CHICKEN_COLD))
+        ));
     }
 
     @Override
-    public Identifier getTextureLocation(FatChickenRenderState fatChickenRenderState) {
-        return CHICKEN_LOCATION;
+    public void submit(FatChickenRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
+        if (state.variant != null) {
+            this.model = (this.models.get(state.variant.modelAndTexture().model()));
+            super.submit(state, poseStack, submitNodeCollector, camera);
+        }
     }
 
-    public static class FatChickenRenderState extends ChickenRenderState {
-
+    @Override
+    public Identifier getTextureLocation(FatChickenRenderState state) {
+        return state.variant == null ? MissingTextureAtlasSprite.getLocation() : state.variant.modelAndTexture().asset().texturePath();
     }
 
     @Override
@@ -28,9 +49,15 @@ public class FatChickenRenderer extends MobRenderer<FatChicken, FatChickenRender
         return new FatChickenRenderState();
     }
 
-//    protected float getBob(FatChicken p_114000_, float p_114001_) {
-//        float f = Mth.lerp(p_114001_, p_114000_.oFlap, p_114000_.flap);
-//        float f1 = Mth.lerp(p_114001_, p_114000_.oFlapSpeed / 2f, p_114000_.flapSpeed / 2f);
-//        return ((Mth.sin(f) + 1.0F) * f1) / 2f;
-//    }
+
+    @Override
+    public void extractRenderState(FatChicken entity, FatChickenRenderState state, float partialTicks) {
+        super.extractRenderState(entity, state, partialTicks);
+        state.variant = entity.getVariant().value();
+    }
+
+    public static class FatChickenRenderState extends ChickenRenderState {
+
+    }
+
 }
