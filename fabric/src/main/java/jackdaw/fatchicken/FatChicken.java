@@ -6,7 +6,7 @@ import jackdaw.fatchicken.registry.FatChickenBlocks;
 import jackdaw.fatchicken.registry.FatChickenEntities;
 import jackdaw.fatchicken.registry.FatChickenItems;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.world.item.CreativeModeTabs;
 
 public class FatChicken implements ModInitializer {
@@ -19,11 +19,12 @@ public class FatChicken implements ModInitializer {
         FeedAnimalsEvent.register();
         CommonMod.RegisterFatties.init();
 
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(content -> {
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(content -> {
             CommonMod.Items.food.forEach(content::accept);
             CommonMod.Items.rawFood.forEach(content::accept);
         });
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(content -> {
+
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(content -> {
             content.accept(CommonMod.Items.TABLE_CLOTH);
         });
     }
