@@ -7,7 +7,6 @@ import jackdaw.fatchicken.entity.render.fish.FatFishModel;
 import jackdaw.fatchicken.entity.render.pig.FatColdPigModel;
 import jackdaw.fatchicken.entity.render.pig.FatPigModel;
 import net.minecraft.client.model.animal.fish.SalmonModel;
-import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;

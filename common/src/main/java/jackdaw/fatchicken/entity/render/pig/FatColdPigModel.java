@@ -1,8 +1,6 @@
 package jackdaw.fatchicken.entity.render.pig;
 
 import net.minecraft.client.model.QuadrupedModel;
-import net.minecraft.client.model.animal.pig.ColdPigModel;
-import net.minecraft.client.model.animal.pig.PigModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
