@@ -47,18 +47,18 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 tasks.register('publishCurseForge', net.darkhax.curseforgegradle.TaskPublishCurseForge) {
     dependsOn(tasks.build)
     apiToken = findProperty('cf_api_token')
-    def mainFile = upload(cf_project, file("${project.buildDir}/libs/${archivesBaseName}-${version}.jar"))
-    mainFile.displayName = "${mod_name}-forge-${minecraft_version}-${version}"
+    def mainFile = upload(cf_project, layout.buildDirectory.file("libs/${base.archivesName.get()}-${version}.jar"))
+    mainFile.displayName = "${mod_name}-neoforge-${minecraft_version}-${version}"
     mainFile.releaseType = "${releasetype}"
     mainFile.changelog = "${changelog}"
     mainFile.changelogType = 'markdown'
-    mainFile.addGameVersion("${minecraft_version}")
+    mainFile.addGameVersion("${minecraft_version}", "Client", "Server")
     mainFile.addJavaVersion("Java ${java_version}")
     mainFile.addModLoader('neoforge')
 }
 
 modrinth {
-    token.set(project.findProperty('modrinth_api_token'))
+    token.set(project.findProperty('modrinth_api_token')?.toString())
     projectId.set(modrinth_project)
     changelog = "${changelog}"
     versionName.set("${mod_name}-NeoForge-${minecraft_version}-$version")
