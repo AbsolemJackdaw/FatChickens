@@ -1,6 +1,8 @@
+import net.darkhax.curseforgegradle.TaskPublishCurseForge
+
 plugins {
     id 'multiloader-loader'
-    id 'fabric-loom'
+    id 'net.fabricmc.fabric-loom'
     id 'net.darkhax.curseforgegradle'
     id 'com.modrinth.minotaur'
 }
@@ -14,23 +16,16 @@ repositories {
 
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
-    mappings loom.layered {
-        officialMojangMappings()
-        parchment("org.parchmentmc.data:parchment-${parchment_minecraft}:${parchment_version}@zip")
-    }
-    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
-    modImplementation include("dev.onyxstudios.cardinal-components-api:cardinal-components-base:${cardinal}")
-    modImplementation include("dev.onyxstudios.cardinal-components-api:cardinal-components-entity:${cardinal}")
+    implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    implementation include("dev.onyxstudios.cardinal-components-api:cardinal-components-base:${cardinal}")
+    implementation include("dev.onyxstudios.cardinal-components-api:cardinal-components-entity:${cardinal}")
 }
 
 loom {
     def aw = project(':common').file("src/main/resources/${mod_id}.accesswidener")
     if (aw.exists()) {
         accessWidenerPath.set(aw)
-    }
-    mixin {
-        defaultRefmapName.set("${mod_id}.refmap.json")
     }
     runs {
         client {
@@ -47,7 +42,27 @@ loom {
         }
     }
 }
-tasks.register('publishCurseForge', net.darkhax.curseforgegradle.TaskPublishCurseForge) {
+
+// Implement mcgradleconventions loader attribute
+def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
+['apiElements', 'runtimeElements', 'sourcesElements', 'javadocElements', 'includeInternal', 'modCompileClasspath'].each { variant ->
+    configurations.named("$variant") {
+        attributes {
+            attribute(loaderAttribute, 'fabric')
+        }
+    }
+}
+sourceSets.configureEach {
+    [it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName].each { variant->
+        configurations.named("$variant") {
+            attributes {
+                attribute(loaderAttribute, 'fabric')
+            }
+        }
+    }
+}
+
+tasks.register('publishCurseForge', TaskPublishCurseForge) {
     dependsOn(tasks.build)
     apiToken = findProperty('cf_api_token')
     def mainFile = upload(cf_project, file("${project.buildDir}/libs/${archivesBaseName}-${version}.jar"))
@@ -56,20 +71,19 @@ tasks.register('publishCurseForge', net.darkhax.curseforgegradle.TaskPublishCurs
     mainFile.changelog = "${changelog}"
     mainFile.changelogType = 'markdown'
     mainFile.addGameVersion("${minecraft_version}")
-    mainFile.addJavaVersion('Java 21')
+    mainFile.addJavaVersion("Java ${java_version}")
     mainFile.addModLoader('quilt')
     mainFile.addModLoader('fabric')
     mainFile.addRequirement('cardinal-components-api')
 }
 
 modrinth {
-
     token.set(project.findProperty('modrinth_api_token'))
     projectId.set(modrinth_project)
     changelog = "${changelog}"
     versionName.set("${mod_name}-Fabric-${minecraft_version}-$version")
     versionType.set("${releasetype}")
-    uploadFile.set(tasks.remapJar)
+    //uploadFile.set(tasks.remapJar)
     dependencies {
         required.project("fabric-api")
     }

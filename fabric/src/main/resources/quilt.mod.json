@@ -42,11 +42,11 @@
       },
       {
         "id": "minecraft",
-        "version": "1.19.x"
+        "version": "26.x"
       },
       {
         "id": "java",
-        "version": ">=17"
+        "version": ">=25"
       }
     ]
   }
