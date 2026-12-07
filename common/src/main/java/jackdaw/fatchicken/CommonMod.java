@@ -37,11 +37,14 @@ public class CommonMod {
     public static final String FISH = "fatfish";
     public static final String LOG = "icecreamlog";
     public static final String CLOTH = "tablecloth";
+    public static final String CLOTH_DEBUG = ID + ": tablecloth debug model";
     public static final String RAW = "_raw";
+    public static final String COLD = "_cold";
 
     public static class ResLocs {
         public static final Identifier log = Identifier.fromNamespaceAndPath(ID, LOG);
         public static final Identifier cloth = Identifier.fromNamespaceAndPath(ID, CLOTH);
+        public static final Identifier cloth_entity = Identifier.fromNamespaceAndPath(ID, CLOTH + "_entity");
         public static final Identifier chicken = Identifier.fromNamespaceAndPath(ID, CHICKEN);
         public static final Identifier pig = Identifier.fromNamespaceAndPath(ID, PIG);
         public static final Identifier fish = Identifier.fromNamespaceAndPath(ID, FISH);
@@ -55,7 +58,7 @@ public class CommonMod {
         public static final ResourceKey<EntityType<?>> CHICKEN_ENTITY = ResourceKey.create(Registries.ENTITY_TYPE, ResLocs.chicken);
         public static final ResourceKey<EntityType<?>> PIG_ENTITY = ResourceKey.create(Registries.ENTITY_TYPE, ResLocs.pig);
         public static final ResourceKey<EntityType<?>> FISH_ENTITY = ResourceKey.create(Registries.ENTITY_TYPE, ResLocs.fish);
-        public static final ResourceKey<EntityType<?>> CLOTH_ENTITY = ResourceKey.create(Registries.ENTITY_TYPE, ResLocs.cloth);
+        public static final ResourceKey<EntityType<?>> CLOTH_ENTITY = ResourceKey.create(Registries.ENTITY_TYPE, ResLocs.cloth_entity);
         public static final ResourceKey<Block> CHICKEN_BLOCK = ResourceKey.create(Registries.BLOCK, ResLocs.chicken);
         public static final ResourceKey<Block> PIG_BLOCK = ResourceKey.create(Registries.BLOCK, ResLocs.pig);
         public static final ResourceKey<Block> FISH_BLOCK = ResourceKey.create(Registries.BLOCK, ResLocs.fish);
@@ -78,11 +81,14 @@ public class CommonMod {
     }
 
     public static class Models {
-        public static final Identifier TABLECLOTH = Identifier.fromNamespaceAndPath(CommonMod.ID, "block/" + CommonMod.CLOTH);
+        public static final Identifier TABLECLOTH = Identifier.fromNamespaceAndPath(CommonMod.ID, "block/".concat(CommonMod.CLOTH));
         public static final ModelLayerLocation CHICKEN = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ID, CommonMod.CHICKEN), "");
+        public static final ModelLayerLocation CHICKEN_COLD = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ID, CommonMod.CHICKEN.concat(COLD)), "");
         public static final ModelLayerLocation PIG = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ID, CommonMod.PIG), "");
+        public static final ModelLayerLocation PIG_COLD = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ID, CommonMod.PIG.concat(COLD)), "");
         public static final ModelLayerLocation FISH = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ID, CommonMod.FISH), "");
-
+        public static final ModelLayerLocation FISH_SMALL = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ID, CommonMod.FISH.concat("_small")), "");
+        public static final ModelLayerLocation FISH_LARGE = new ModelLayerLocation(Identifier.fromNamespaceAndPath(ID, CommonMod.FISH.concat("_large")), "");
     }
 
     public static class Food {
@@ -110,9 +116,9 @@ public class CommonMod {
     }
 
     public static class MobAttributes {
-        public static final AttributeSupplier.Builder CHICKEN = Animal.createMobAttributes().add(Attributes.MAX_HEALTH, 6.0D).add(Attributes.MOVEMENT_SPEED, 0.10D);
-        public static final AttributeSupplier.Builder PIG = Animal.createMobAttributes().add(Attributes.MAX_HEALTH, 14.0D).add(Attributes.MOVEMENT_SPEED, 0.10D);
-        public static final AttributeSupplier.Builder FISH = Animal.createMobAttributes().add(Attributes.MAX_HEALTH, 6.0D).add(Attributes.MOVEMENT_SPEED, 0.15D);
+        public static final AttributeSupplier.Builder CHICKEN = Animal.createAnimalAttributes().add(Attributes.MAX_HEALTH, 6.0D).add(Attributes.MOVEMENT_SPEED, 0.10D);
+        public static final AttributeSupplier.Builder PIG = Animal.createAnimalAttributes().add(Attributes.MAX_HEALTH, 14.0D).add(Attributes.MOVEMENT_SPEED, 0.10D).add(Attributes.TEMPT_RANGE, 0.0);
+        public static final AttributeSupplier.Builder FISH = Animal.createAnimalAttributes().add(Attributes.MAX_HEALTH, 6.0D).add(Attributes.MOVEMENT_SPEED, 0.15D);
     }
 
     public static class RegisterFatties {
