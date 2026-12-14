@@ -45,7 +45,6 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 def mod_loader = project.projectDir.name
 
 tasks.register('publishCurseForge', net.darkhax.curseforgegradle.TaskPublishCurseForge) {
-    group = "publishing"
     apiToken = findProperty('cf_api_token')
     def mainFile = upload(cf_project, layout.buildDirectory.file("libs/${base.archivesName.get()}-${version}.jar"))
     mainFile.displayName = "${mod_name}-${mod_loader.toLowerCase()}-${minecraft_version}-${version}"
@@ -65,4 +64,15 @@ modrinth {
     uploadFile.set(tasks.jar)
     loaders = ["${mod_loader.toLowerCase()}"]
     gameVersions = ["${minecraft_version}"]
+
+    dependencies {
+        required.project("resourceful-config")
+    }
+}
+
+tasks.register("publish2platforms") {
+    group = "publish"
+    dependsOn(tasks.build)
+    dependsOn(tasks.modrinth)
+    dependsOn(tasks.publishCurseForge)
 }

@@ -52,10 +52,10 @@ public class FatFishRenderer extends MobRenderer<FatFish, FatFishRenderer.FatFis
         }
 
         float bodyZRot = amplitudeMultiplier * 4.3F * Mth.sin((double) (angleMultiplier * 0.6F * state.ageInTicks));
-        poseStack.mulPose(Axis.YP.rotationDegrees(bodyZRot));
+        poseStack.rotate(Axis.YP.rotationDegrees(bodyZRot));
         if (!state.isInWater) {
             poseStack.translate(0.2F, 0.1F, 0.0F);
-            poseStack.mulPose(Axis.ZP.rotationDegrees(90.0F));
+            poseStack.rotate(Axis.ZP.rotationDegrees(90.0F));
         }
 
     }

@@ -46,7 +46,6 @@ public class TableClothRenderer extends EntityRenderer<TableCloth, TableClothRen
         stack.pushPose();
 
         Direction direction = cloth.getDirection();
-//        stack.translate(0, (double) direction.getStepY() * (double) 0.46875F, 0);
         float xRot = 0;
         float yRot = 0;
         float zRot = 0;
@@ -57,18 +56,18 @@ public class TableClothRenderer extends EntityRenderer<TableCloth, TableClothRen
             xRot = direction.getStepZ() * 90F;
             yRot = 0.0F;
             zRot = direction.getStepX() * -90F;
-            zOffset = (double)direction.getStepZ()*0.46875D;
-            xOffset = (double)direction.getStepX()*0.46875D;
-        }else{
+            zOffset = (double) direction.getStepZ() * 0.46875D;
+            xOffset = (double) direction.getStepX() * 0.46875D;
+        } else {
             yOffset = 0.46875D;
         }
 
         try {
             stack.pushPose();
             stack.translate(xOffset, yOffset, zOffset);
-            stack.mulPose(Axis.XP.rotationDegrees(xRot));
-            stack.mulPose(Axis.YP.rotationDegrees(yRot));
-            stack.mulPose(Axis.ZP.rotationDegrees(zRot));
+            stack.rotate(Axis.XP.rotationDegrees(xRot));
+            stack.rotate(Axis.YP.rotationDegrees(yRot));
+            stack.rotate(Axis.ZP.rotationDegrees(zRot));
 
             cloth.clothState.submit(stack, nodeCollector, cloth.lightCoords, OverlayTexture.NO_OVERLAY, 0);
             stack.popPose();
