@@ -12,10 +12,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 
 public class FatChickenEntities {
-    public static final EntityType<FatChicken> FAT_CHICKEN_ENTITY_TYPE = Registry.register(
-            BuiltInRegistries.ENTITY_TYPE,
-            CommonMod.ResLocs.chicken,
-            EntityType.Builder.of(FatChicken::new, MobCategory.MISC)
+    public static final EntityType<FatChicken> FAT_CHICKEN_ENTITY_TYPE = Registry.register(BuiltInRegistries.ENTITY_TYPE, CommonMod.ResLocs.chicken, EntityType.Builder.of(FatChicken::new, MobCategory.MISC)
             .updateInterval(1)
             .clientTrackingRange(256)
             .sized(0.4f, 0.7f)

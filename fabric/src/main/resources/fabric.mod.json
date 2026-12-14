@@ -17,7 +17,7 @@
     "sources": "https://github.com/AbsolemJackdaw/FatChickens"
   },
   "license": "${license}",
-  "icon": "icon.png",
+  "icon": "assets/modid/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [

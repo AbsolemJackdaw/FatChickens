@@ -6,8 +6,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 public class FatChicken extends Chicken {
-    public FatChicken(EntityType<? extends Chicken> type, Level level) {
-        super(type, level);
+    public FatChicken(EntityType<? extends Chicken> p_28236_, Level p_28237_) {
+        super(p_28236_, p_28237_);
     }
 
     @Override

@@ -25,6 +25,7 @@ public class FatChickenMod {
         BlockRegistry.BLOCKS.register(bus);
         ATTACHMENT_TYPES.register(bus);
         CommonMod.RegisterFatties.init();
+//        CommonMod.Models.LOADER_SPECIFIC_MODEL = () -> Minecraft.getInstance().getModelManager().getModel(CommonMod.Models.TABLECLOTH_MODEL);
         bus.addListener(this::addToCreativeTab);
     }
 

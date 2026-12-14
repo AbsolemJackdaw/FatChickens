@@ -13,7 +13,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Animal;
@@ -124,9 +123,9 @@ public class CommonMod {
 
     public static class RegisterFatties {
         public static void init() {
-            FatAnimalRegistry.register(EntityTypes.PIG, () -> BuiltInRegistries.ENTITY_TYPE.getValue(ResLocs.pig));
-            FatAnimalRegistry.register(EntityTypes.CHICKEN, () -> BuiltInRegistries.ENTITY_TYPE.getValue(ResLocs.chicken));
-            FatAnimalRegistry.register(EntityTypes.SALMON, () -> BuiltInRegistries.ENTITY_TYPE.getValue(ResLocs.fish));
+            FatAnimalRegistry.register(EntityType.PIG, () -> BuiltInRegistries.ENTITY_TYPE.getValue(ResLocs.pig));
+            FatAnimalRegistry.register(EntityType.CHICKEN, () -> BuiltInRegistries.ENTITY_TYPE.getValue(ResLocs.chicken));
+            FatAnimalRegistry.register(EntityType.SALMON, () -> BuiltInRegistries.ENTITY_TYPE.getValue(ResLocs.fish));
         }
     }
 

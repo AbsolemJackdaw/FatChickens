@@ -3,7 +3,6 @@ package jackdaw.fatchicken.capability;
 import jackdaw.fatchicken.FatAnimalRegistry;
 import jackdaw.fatchicken.tag.Fatties;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.util.Prediction;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -14,7 +13,6 @@ import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
@@ -70,14 +68,14 @@ public class FeedInteraction {
                                     random.nextDouble() / 100d);
                     } else {
                         cap.feed();
-                        player.swing(hand, SwingAnimation.DEFAULT, false);
+                        player.swing(hand);
                         if (!player.preventsBlockDrops())
                             held.shrink(1);
                         if (cap.isFat()) {
                             if (host.hasItemInSlot(EquipmentSlot.SADDLE) && host.isEquippableInSlot(host.getItemBySlot(EquipmentSlot.SADDLE), EquipmentSlot.SADDLE)) { //remove saddle if saddled
                                 var stack = host.getItemBySlot(EquipmentSlot.SADDLE);
                                 host.setItemSlot(EquipmentSlot.SADDLE, ItemStack.EMPTY);
-                                host.drop(stack, true, Prediction.PREDICTED);
+                                host.drop(stack, true, false);
                             }
                             LivingEntity fatAnimal = FatAnimalRegistry.makeFattyFromSkinny(target.getType(), level);
                             fatAnimal.setPos(host.position());

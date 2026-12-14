@@ -30,7 +30,7 @@ public class TableClothItem extends Item {
         } else {
             Level level = context.getLevel();
             TableCloth clothEntity = new TableCloth(level, relativePos, clickedFace);
-            EntityType.createDefaultStackConfig(level, itemstack, player).apply(clothEntity);
+            EntityType.createDefaultStackConfig(level, itemstack, player).accept(clothEntity);
             if (clothEntity.survives()) {
                 if (!level.isClientSide()) {
                     clothEntity.playPlacementSound();
